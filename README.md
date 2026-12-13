@@ -56,27 +56,105 @@ curl -fsSL https://raw.githubusercontent.com/eugenepoln5-del/Editroom-zh/main/sc
 
 ---
 
-## 🤖 AI Agent (MCP) 接入
+## 🤖 AI Agent (MCP) 接入指南
 
-启动 Editroom 后，应用会在本地自动提供 MCP 服务（支持 `stdio` 启动器及本地 HTTP 端点 `http://127.0.0.1:47920/mcp`）。
+先确认 **Editroom 已安装到 `/Applications/Editroom.app` 并已打开运行**。Editroom 同时支持两种本地 MCP 接入方式：
+- **STDIO 模式（推荐）**：填入可执行路径 `/Applications/Editroom.app/Contents/MacOS/Editroom` 与参数 `["--mcp", "--from", "你的客户端名"]`
+- **HTTP 模式（适合只填 URL 的客户端）**：直接连接 `http://127.0.0.1:47920/mcp`
 
-### Antigravity / Claude Desktop / Cursor MCP 配置示例
+> 💡 `--from` 参数会决定 Editroom 屏幕上科幻光标显示的名称（例如 `WorkBuddy`、`Doubao`、`Antigravity`、`Cursor`）。
 
-在你的 MCP 配置文件（如 `~/.gemini/config/mcp_config.json` 或 Cursor MCP 设置）中添加：
+---
 
+### 1. WorkBuddy（腾讯）接入步骤
+
+**图形界面配置（推荐）：**
+1. 先打开 **Editroom**，让窗口保持运行。
+2. 打开 **WorkBuddy** → 点击左下角/右上角 **设置（Settings）** → 进入 **MCP / 连接器（Connectors）**。
+3. 点击 **添加自定义 MCP 服务器**，选择 **STDIO（命令行）** 类型并填写：
+   - **名称**：`editroom`
+   - **命令（Command）**：`/Applications/Editroom.app/Contents/MacOS/Editroom`
+   - **参数（Args）**：`--mcp`、`--from`、`WorkBuddy`
+4. 点击保存并同意/信任该本地 MCP 服务。
+
+**或直接粘贴到 WorkBuddy 的 `mcp.json` 配置文件：**
+```json
+{
+  "mcpServers": {
+    "editroom": {
+      "type": "stdio",
+      "command": "/Applications/Editroom.app/Contents/MacOS/Editroom",
+      "args": ["--mcp", "--from", "WorkBuddy"]
+    }
+  }
+}
+```
+> 若你的 WorkBuddy 界面更偏好 URL 连接，类型选 **HTTP / Streamable HTTP**，地址填 `http://127.0.0.1:47920/mcp` 即可。
+
+---
+
+### 2. 豆包工作 / Trae（字节跳动）接入步骤
+
+#### 情况 A：支持自定义 MCP 的客户端（如 Trae / 豆包工作台 MCP 版）
+1. 先打开 **Editroom**。
+2. 打开 **豆包工作 / Trae** → 进入 **设置 / AI 侧边栏 → MCP** → 点击 **手动添加（Manual Add）**。
+3. 粘贴以下 JSON 配置并保存：
+   ```json
+   {
+     "mcpServers": {
+       "editroom": {
+         "command": "/Applications/Editroom.app/Contents/MacOS/Editroom",
+         "args": ["--mcp", "--from", "Doubao"]
+       }
+     }
+   }
+   ```
+   - 如果配置面板要求填 **URL（HTTP/SSE）**，选择 HTTP 类型并填入：`http://127.0.0.1:47920/mcp`。
+
+#### 情况 B：如果当前「豆包工作」版本暂未开放手动添加自定义 MCP
+只要该版本支持**本地命令执行 / 自定义 Skill**，即可直接通过本机 HTTP 接口 `http://127.0.0.1:47920/mcp`（标准 JSON-RPC 2.0 MCP 协议）调用 Editroom 全部 44 个剪辑工具。
+
+---
+
+### 3. Antigravity / Claude Desktop / Cursor / Claude Code 接入
+
+**Antigravity / Claude Desktop / Cursor**（写入各自的 MCP 配置文件，如 `~/.gemini/config/mcp_config.json`、`~/.cursor/mcp.json` 或 `claude_desktop_config.json`）：
 ```json
 {
   "mcpServers": {
     "editroom": {
       "command": "/Applications/Editroom.app/Contents/MacOS/Editroom",
-      "args": ["--mcp", "--from", "antigravity"]
+      "args": ["--mcp", "--from", "Antigravity"]
     }
   }
 }
 ```
 
-配置完成后重启你的 AI 客户端，即可直接对 AI 说：
-> “帮我导入桌面的视频，剪掉多余停顿气口，调一下电影感色调，加上双语字幕和重点花字。”
+**Claude Code（终端一行接入）：**
+```bash
+claude mcp add editroom -- /Applications/Editroom.app/Contents/MacOS/Editroom --mcp --from "Claude Code"
+```
+
+---
+
+### 4. 如何验证是否接入成功？
+
+重启你的 AI 客户端后，确保 **Editroom 窗口已打开**，直接对 AI 发送这句测试指令：
+> “查看当前 Editroom 的项目状态，然后在时间轴开头加一个 3 秒的测试标题「AI 连接成功」。”
+
+只要看到 Editroom 画面里出现**电光青科幻光标自动移动并打出标题**，就说明完全打通了！接下来可以直接发真实需求：
+> “帮我导入桌面的视频，自动剪掉多余停顿气口，调一下电影感色调，加上中英双语字幕和重点花字。”
+
+---
+
+## ❓ 常见问题（FAQ）
+
+- **Windows 电脑能用吗？**
+  不支持。Editroom 基于 macOS 原生 Swift / Metal / AVFoundation 框架开发，目前仅支持 **Apple Silicon（M1/M2/M3/M4）Mac · macOS 14+**。
+- **双击打开提示「Editroom 已损坏，无法打开」？**
+  这是 macOS 对非 App Store 免费签名软件的默认拦截，在终端执行一行 `xattr -cr /Applications/Editroom.app` 即可解除（用上方一键安装脚本会自动处理，无需手动操作）。
+- **AI 提示连接不上 Editroom？**
+  请检查：① Editroom 是否已打开运行；② 软件是否放在 `/Applications/Editroom.app`（不要留在下载目录或 DMG 里运行）；③ 可在终端运行 `curl -s http://127.0.0.1:47920/mcp` 检查本地服务是否已监听。
 
 ---
 
