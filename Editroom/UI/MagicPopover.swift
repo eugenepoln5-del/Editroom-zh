@@ -54,7 +54,7 @@ struct MagicPopover: View {
                 }
             } else if kind == .claude, connections.states[.claude] == .waiting {
                 Centered(logo: AppLogo(kind: kind, size: 32), chip: AnyView(AIChip(ai: ai, addModel: addModel)), note: "使用你的 \(kind == .gemini ? "Google" : kind.name) 订阅", title: "在 Claude 应用中完成安装",
-                         text: "Claude 正在询问是否添加 Editroom 扩展。在那里点击「安装」后此处会自动刷新。") {
+                         text: "Claude 正在询问是否添加 元枢 AI 剪辑工作台（Editroom）扩展。在那里点击「安装」后此处会自动刷新。") {
                     HStack(spacing: 8) {
                         PillButton(title: "取消", prominent: false) { connections.cancelWaiting() }
                         PillButton(title: "重新打开 Claude", prominent: false) { connections.reopenClaude() }

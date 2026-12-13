@@ -1,11 +1,11 @@
 <p align="center">
-  <img src="brand/AppIcon_1024.png" width="128" height="128" alt="Editroom 中文定制版 Logo" />
+  <img src="brand/AppIcon_1024.png" width="128" height="128" alt="元枢 AI 剪辑工作台 Logo" />
 </p>
 
-<h1 align="center">Editroom 中文定制版</h1>
+<h1 align="center">元枢 AI 剪辑工作台</h1>
 
 <p align="center">
-  <b>macOS 原生轻量 AI 视频剪辑器 · 简体中文界面 · 2.8x 科幻光束 AI 自动剪辑动效 · 原生 MCP 驱动</b>
+  <b>macOS 原生轻量 AI 视频剪辑工作台 · 简体中文界面 · 2.8x 科幻光束 AI 自动剪辑动效 · 原生 MCP 驱动</b>
 </p>
 
 <p align="center">
@@ -18,7 +18,7 @@
 
 ---
 
-本项目基于开源 macOS 原生剪辑软件 [robbietilton/Editroom](https://github.com/robbietilton/Editroom)（`v1.3.6`）深度定制与汉化，内置 **元枢智能科技** 品牌图标与 **2.8 倍速高能科幻 AI Agent 自动剪辑动效**，可与 Antigravity、Claude Code、Cursor、Codex 等支持 MCP 的 AI 助手联动，在屏幕上实时可视化自动完成剪辑。
+**元枢 AI 剪辑工作台**基于开源 macOS 原生剪辑引擎 [robbietilton/Editroom](https://github.com/robbietilton/Editroom)（`v1.3.6`）深度定制与全中文重构，内置 **元枢智能科技** 品牌视觉与 **2.8 倍速高能科幻 AI Agent 自动剪辑动效**，可与 WorkBuddy、豆包工作 / Trae、Antigravity、Claude Code、Cursor 等支持 MCP 的 AI 助手联动，在屏幕上实时可视化自动完成剪辑。
 
 ## ✨ 核心特性
 
@@ -47,12 +47,13 @@ curl -fsSL https://raw.githubusercontent.com/eugenepoln5-del/Editroom-zh/main/sc
 ### 方式二：手动下载 DMG 安装包
 
 1. 前往 [**Releases 页面**](https://github.com/eugenepoln5-del/Editroom-zh/releases/latest) 下载 `Editroom-1.3.6-zh-arm64.dmg`。
-2. 双击打开 DMG，将 `Editroom.app` 拖入右侧 `Applications`（应用程序）文件夹。
+2. 双击打开 DMG，将 **元枢 AI 剪辑工作台** 拖入右侧 `Applications`（应用程序）文件夹。
 3. **首次打开若提示「已损坏」或「无法验证开发者」**：
-   由于本定制版采用本地免费签名（未购买 Apple 开发者公证），在「终端」里执行一次下面这行命令即可正常打开：
+   由于本版本采用本地免费签名（未购买 Apple 开发者公证），在「终端」里执行一次下面这行命令即可正常打开：
    ```bash
    xattr -cr /Applications/Editroom.app
    ```
+   *(注：应用程序在系统与桌面中显示名称为「元枢 AI 剪辑工作台」，底层路径保持 `/Applications/Editroom.app` 以 100% 兼容各 AI 客户端的 MCP 协议配置。)*
 
 ---
 

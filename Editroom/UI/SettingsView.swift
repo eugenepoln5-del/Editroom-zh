@@ -646,7 +646,7 @@ private struct MagicSettings: View {
                         }
                     }
                     .background(RoundedRectangle(cornerRadius: 9, style: .continuous).fill(Theme.field))
-                    Text("已连接的应用将使用你各自的订阅计划，无需填写 API Key。断开连接后，Editroom 将不再响应来自该应用的请求。")
+                    Text("已连接的应用将使用你各自的订阅计划，无需填写 API Key。断开连接后，元枢 AI 剪辑工作台将不再响应来自该应用的请求。")
                         .font(.system(size: 11))
                         .foregroundStyle(Theme.textFaint)
                         .fixedSize(horizontal: false, vertical: true)
@@ -654,10 +654,10 @@ private struct MagicSettings: View {
 
                 VStack(alignment: .leading, spacing: 8) {
                     SectionLabel(text: "从外部应用剪辑（MCP）")
-                    ToggleRow(title: "允许 AI 应用在 Editroom 中剪辑",
+                    ToggleRow(title: "允许 AI 应用在 元枢 AI 剪辑工作台 中剪辑",
                               note: server.enabled
                                 ? "已开启：已连接的 AI 应用可通过独立光标直接操作当前项目，所有改动均可撤销。仅限本机应用访问。"
-                                : "已关闭：外部 AI 应用无法访问 Editroom，Magic 仅支持本机快速剪辑。",
+                                : "已关闭：外部 AI 应用无法访问元枢 AI 剪辑工作台，Magic 仅支持本机快速剪辑。",
                               isOn: $server.enabled)
                     OwnAgentRow(enabled: server.enabled)
                     if let problem = server.problem, server.enabled {
@@ -712,7 +712,7 @@ private struct OwnAgentRow: View {
         HStack(alignment: .top, spacing: 16) {
             VStack(alignment: .leading, spacing: 3) {
                 Text("连接其他 AI 应用").font(.system(size: 13, weight: .semibold)).foregroundStyle(Theme.text)
-                Text("使用其他 AI 客户端？复制下方提示词粘贴过去，它会自动接入 Editroom MCP 并开始帮你剪辑。")
+                Text("使用其他 AI 客户端？复制下方提示词粘贴过去，它会自动接入元枢 AI 剪辑工作台（MCP）并开始帮你剪辑。")
                     .font(.system(size: 11.5)).foregroundStyle(Theme.textDim)
                     .fixedSize(horizontal: false, vertical: true)
             }
@@ -920,12 +920,12 @@ private struct UpdateSettings: View {
                 }
                 Card(title: "发行说明") {
                     VStack(alignment: .leading, spacing: 10) {
-                        Text("你可以在 GitHub 查看 Editroom 官方各版本的更新日志。")
+                        Text("你可以在 GitHub 查看 元枢 AI 剪辑工作台 各版本的更新日志与安装包。")
                             .font(.system(size: 12))
                             .foregroundStyle(Theme.textDim)
                             .fixedSize(horizontal: false, vertical: true)
                         PillButton(title: "查看 GitHub Releases", prominent: false) {
-                            NSWorkspace.shared.open(URL(string: "https://github.com/robbietilton/Editroom/releases")!)
+                            NSWorkspace.shared.open(URL(string: "https://github.com/eugenepoln5-del/Editroom-zh/releases")!)
                         }
                     }
                 }

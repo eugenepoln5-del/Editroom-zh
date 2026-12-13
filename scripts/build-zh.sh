@@ -61,13 +61,23 @@ if [ -f "$ROOT/brand/BrandMark.png" ]; then
   cp "$ROOT/brand/BrandMark.png" "$STAGE_APP/Contents/Resources/BrandMark.png"
 fi
 
-# 5. Enable Simplified Chinese system menus (File->文件, Edit->编辑, View->显示, Window->窗口, etc.)
+# 5. Enable Simplified Chinese system menus & localized app display name ("元枢 AI 剪辑工作台")
 mkdir -p "$STAGE_APP/Contents/Resources/zh-Hans.lproj" "$STAGE_APP/Contents/Resources/en.lproj"
 cat > "$STAGE_APP/Contents/Resources/zh-Hans.lproj/InfoPlist.strings" <<'EOF'
-"CFBundleDisplayName" = "Editroom";
-"CFBundleName" = "Editroom";
+"CFBundleDisplayName" = "元枢 AI 剪辑工作台";
+"CFBundleName" = "元枢 AI 剪辑工作台";
+EOF
+cat > "$STAGE_APP/Contents/Resources/en.lproj/InfoPlist.strings" <<'EOF'
+"CFBundleDisplayName" = "元枢 AI 剪辑工作台";
+"CFBundleName" = "元枢 AI 剪辑工作台";
 EOF
 
+/usr/libexec/PlistBuddy -c "Set :CFBundleDisplayName 元枢 AI 剪辑工作台" "$STAGE_APP/Contents/Info.plist" 2>/dev/null || \
+  /usr/libexec/PlistBuddy -c "Add :CFBundleDisplayName string 元枢 AI 剪辑工作台" "$STAGE_APP/Contents/Info.plist"
+/usr/libexec/PlistBuddy -c "Set :CFBundleName 元枢 AI 剪辑工作台" "$STAGE_APP/Contents/Info.plist" 2>/dev/null || \
+  /usr/libexec/PlistBuddy -c "Add :CFBundleName string 元枢 AI 剪辑工作台" "$STAGE_APP/Contents/Info.plist"
+/usr/libexec/PlistBuddy -c "Set :LSHasLocalizedDisplayName true" "$STAGE_APP/Contents/Info.plist" 2>/dev/null || \
+  /usr/libexec/PlistBuddy -c "Add :LSHasLocalizedDisplayName bool true" "$STAGE_APP/Contents/Info.plist"
 /usr/libexec/PlistBuddy -c "Set :CFBundleDevelopmentRegion zh_CN" "$STAGE_APP/Contents/Info.plist"
 /usr/libexec/PlistBuddy -c "Delete :CFBundleLocalizations" "$STAGE_APP/Contents/Info.plist" 2>/dev/null || true
 /usr/libexec/PlistBuddy -c "Add :CFBundleLocalizations array" "$STAGE_APP/Contents/Info.plist"

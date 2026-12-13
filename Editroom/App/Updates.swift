@@ -55,13 +55,13 @@ final class Updates: ObservableObject {
     func check() {
         let alert = EditroomAlert()
         alert.icon = NSApp.applicationIconImage
-        alert.messageText = "当前为 Editroom 中文汉化版"
-        alert.informativeText = "为避免自动更新覆盖回英文版，已关闭在线自动升级。如需同步官方新版本，可在 GitHub Releases 查看更新并用本地汉化脚本重新构建。"
+        alert.messageText = "当前为 元枢 AI 剪辑工作台"
+        alert.informativeText = "如需获取最新版本，请前往 GitHub Releases 下载更新或使用一键安装命令。"
         alert.addButton(withTitle: "打开 GitHub Releases")
         alert.addButton(withTitle: "好")
         NSApp.activate()
         if alert.runModal() == .alertFirstButtonReturn,
-           let url = URL(string: "https://github.com/robbietilton/Editroom/releases/latest") {
+           let url = URL(string: "https://github.com/eugenepoln5-del/Editroom-zh/releases/latest") {
             NSWorkspace.shared.open(url)
         }
     }

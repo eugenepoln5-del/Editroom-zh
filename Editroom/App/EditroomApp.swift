@@ -185,7 +185,10 @@ enum AboutPanel {
         add("，遵循 ")
         add("LGPL 2.1", link: "https://www.gnu.org/licenses/old-licenses/lgpl-2.1.html")
         add(" 许可协议")
-        var opts: [NSApplication.AboutPanelOptionKey: Any] = [.credits: credits]
+        var opts: [NSApplication.AboutPanelOptionKey: Any] = [
+            .applicationName: BrandAssets.appName,
+            .credits: credits,
+        ]
         if let icon = BrandAssets.appIcon { opts[.applicationIcon] = icon }
         NSApp.orderFrontStandardAboutPanel(options: opts)
         NSApp.activate()
@@ -237,7 +240,7 @@ struct EditroomApp: App {
     }
 
     var body: some Scene {
-        Window("Editroom", id: "main") {
+        Window("元枢 AI 剪辑工作台", id: "main") {
             WindowRoot(workspace: workspace)
                 .frame(minWidth: 1080, minHeight: 680)
         }
@@ -245,7 +248,7 @@ struct EditroomApp: App {
         .windowToolbarStyle(.unified(showsTitle: false))
         .commands {
             CommandGroup(replacing: .appInfo) {
-                Button("关于 Editroom") { AboutPanel.show() }
+                Button("关于 元枢 AI 剪辑工作台") { AboutPanel.show() }
                 Button("检查更新…") { Updates.shared.check() }
             }
             CommandGroup(replacing: .newItem) {

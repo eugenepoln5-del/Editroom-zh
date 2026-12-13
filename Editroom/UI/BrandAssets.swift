@@ -4,6 +4,7 @@ import CoreGraphics
 /// 元枢智能科技品牌资源加载器（缓存于内存，供应用图标、空画面欢迎区与 Agent 悬浮标牌共用）。
 @MainActor
 enum BrandAssets {
+    static let appName = "元枢 AI 剪辑工作台"
     static let brandName = "元枢智能科技"
     static let brandEnglish = "YUANSHU AI TECH"
 
